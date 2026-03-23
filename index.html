@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm Sorry</title>
+    <style>
+        :root {
+            --bg-color: #fce4ca;
+            --text-color: #5d4037;
+            --strawberry: #ff8a80;
+            --mint: #b9f6ca;
+            --blueberry: #8c9eff;
+            --chocolate: #4e342e; /* Her favorite */
+            --cone: #d7b38c;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* The Ice Cream Visuals */
+        .ice-cream-box {
+            position: relative;
+            height: 250px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scoop {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: absolute;
+            transition: all 0.8s ease;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Initial "Switching" Animation */
+        @keyframes flavorSwitch {
+            0% { background-color: var(--strawberry); transform: scale(1); }
+            33% { background-color: var(--mint); transform: scale(1.05); }
+            66% { background-color: var(--blueberry); transform: scale(0.95); }
+            100% { background-color: var(--strawberry); transform: scale(1); }
+        }
+
+        .scoop.active {
+            animation: flavorSwitch 1.5s infinite alternate;
+        }
+
+        .scoop-1 { top: 20px; z-index: 3; }
+        .scoop-2 { top: 60px; left: 40px; z-index: 2; }
+        .scoop-3 { top: 60px; right: 40px; z-index: 2; }
+
+        .cone {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-top: 100px solid var(--cone);
+            position: absolute;
+            bottom: 30px;
+            z-index: 1;
+        }
+
+        /* Text Styling */
+        h1 { font-size: 1.8rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        p { font-size: 1.1rem; line-height: 1.5; padding: 0 10px; opacity: 0.9; }
+
+        /* Button Styling */
+        .btn {
+            background-color: #fff;
+            color: var(--text-color);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        /* Final State Classes */
+        .is-chocolate {
+            background-color: var(--chocolate) !important;
+            animation: none !important;
+            transform: scale(1.1) !important;
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 2s forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="ice-cream-box">
+            <div id="s1" class="scoop scoop-1 active"></div>
+            <div id="s2" class="scoop scoop-2 active"></div>
+            <div id="s3" class="scoop scoop-3 active"></div>
+            <div class="cone"></div>
+        </div>
+
+        <div id="initial-text">
+            <h1> Hello Vaishu! </h1>
+            <p> This is my way of apologizing and I want you to know that I mean it..</p>
+        </div>
+
+        <div id="final-text" class="hidden">
+            <h1> Making this chance count. </h1>
+            <p> I'm sorry for switching flavors on you mid-bite. I want to learn to just sit with you and enjoy one topic at a time until it's finished.
+              I'm Really sorry my Vaishu! </p>
+        </div>
+
+        <button id="action-btn" class="btn" onclick="stopTheMelt()">Tap Here</button>
+    </div>
+
+    <script>
+        function stopTheMelt() {
+            // Change colors to Chocolate
+            const scoops = document.querySelectorAll('.scoop');
+            scoops.forEach(s => {
+                s.classList.remove('active');
+                s.classList.add('is-chocolate');
+            });
+
+            // Update Text
+            document.getElementById('initial-text').classList.add('hidden');
+            document.getElementById('final-text').classList.remove('hidden');
+            document.getElementById('final-text').classList.add('fade-in');
+            
+            // Hide Button
+            document.getElementById('action-btn').style.display = 'none';
+
+            // Change background slightly for a "warm" feel
+            document.body.style.backgroundColor = '#f3e5f5';
+        }
+    </script>
+</body>
+</html>
